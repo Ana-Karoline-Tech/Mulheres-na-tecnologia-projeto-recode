@@ -895,29 +895,51 @@
     <!-- Script do Dark Mode -->
     <script>
       const chk = document.getElementById("chk");
+      const body = document.body;
+      const htmlElement = document.documentElement;
+      const container = document.querySelector('.container');
 
+      // Função para aplicar o tema
+      function aplicarTema(tema) {
+        if (tema === 'dark') {
+          body.classList.add('dark-mode');
+          body.classList.add('tema-escuro');
+          if (container) {
+            container.classList.remove('tema-claro');
+            container.classList.add('tema-escuro');
+          }
+          htmlElement.setAttribute('data-bs-theme', 'dark');
+          chk.checked = true;
+        } else {
+          body.classList.remove('dark-mode');
+          body.classList.remove('tema-escuro');
+          if (container) {
+            container.classList.add('tema-claro');
+            container.classList.remove('tema-escuro');
+          }
+          htmlElement.setAttribute('data-bs-theme', 'light');
+          chk.checked = false;
+        }
+      }
+
+      // 1. Verificar se existe tema salvo ao carregar a página
+      const temaSalvo = localStorage.getItem('tema');
+      if (temaSalvo) {
+        aplicarTema(temaSalvo);
+      } else {
+        // Se não tiver salvo, verifica a preferência do sistema
+        const prefereDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        aplicarTema(prefereDark ? 'dark' : 'light');
+      }
+
+      // 2. Ouvir a mudança no interruptor
       chk.addEventListener("change", () => {
-        document.body.classList.toggle("tema-escuro");
-        document.querySelector('.container').classList.toggle('tema-claro');
-        document.querySelector('.container').classList.toggle('tema-escuro');
+        const novoTema = chk.checked ? 'dark' : 'light';
+        aplicarTema(novoTema);
+        localStorage.setItem('tema', novoTema); // Salva a escolha
       });
 
-      // Dark Mode Toggle novo código a partir daqui
-        const darkModeToggle = document.querySelector('.dark-mode-toggle');
-        darkModeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            
-            const icon = darkModeToggle.querySelector('i');
-            if (document.body.classList.contains('dark-mode')) {
-                icon.classList.remove('bi-moon-fill');
-                icon.classList.add('bi-sun-fill');
-            } else {
-                icon.classList.remove('bi-sun-fill');
-                icon.classList.add('bi-moon-fill');
-            }
-        });
-
-        // Animated Counter
+      // Animated Counter
         // document.addEventListener('DOMContentLoaded', function() {
         //   function animateCounter(id, target, duration = 2000) {
         //       const element = document.getElementById(id);

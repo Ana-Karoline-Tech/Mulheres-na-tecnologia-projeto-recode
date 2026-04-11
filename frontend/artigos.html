@@ -258,12 +258,47 @@
     <!-- Script do Dark Mode -->
     <script>
       const chk = document.getElementById("chk");
+      const body = document.body;
+      const htmlElement = document.documentElement;
+      const container = document.querySelector('.container');
 
-      chk.addEventListener("change", () => {
-        document.body.classList.toggle("tema-escuro");
-        document.querySelector('.container').classList.toggle('tema-claro');
-        document.querySelector('.container').classList.toggle('tema-escuro');
-      });
+      // Função para aplicar o tema
+      function aplicarTema(tema) {
+        if (tema === 'dark') {
+          body.classList.add('tema-escuro');
+          if (container) {
+            container.classList.remove('tema-claro');
+            container.classList.add('tema-escuro');
+          }
+          htmlElement.setAttribute('data-bs-theme', 'dark');
+          if (chk) chk.checked = true;
+        } else {
+          body.classList.remove('tema-escuro');
+          if (container) {
+            container.classList.add('tema-claro');
+            container.classList.remove('tema-escuro');
+          }
+          htmlElement.setAttribute('data-bs-theme', 'light');
+          if (chk) chk.checked = false;
+        }
+      }
+
+      // 1. Verificar se existe tema salvo
+      const temaSalvo = localStorage.getItem('tema');
+      if (temaSalvo) {
+        aplicarTema(temaSalvo);
+      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        aplicarTema('dark');
+      }
+
+      // 2. Ouvir a mudança
+      if (chk) {
+        chk.addEventListener("change", () => {
+          const novoTema = chk.checked ? 'dark' : 'light';
+          aplicarTema(novoTema);
+          localStorage.setItem('tema', novoTema);
+        });
+      }
     </script>
   </body>
 </html>

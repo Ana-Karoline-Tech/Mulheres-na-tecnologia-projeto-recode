@@ -137,6 +137,13 @@ body {
   padding: 3rem 0;
 }
 
+.grid-cursos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
 .card-curso {
   border: none;
   border-radius: 10px;
@@ -144,7 +151,8 @@ body {
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
   height: 100%;
-  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-curso:hover {
